@@ -1,0 +1,6 @@
+.DS_Store
+.build/
+*.xcodeproj/
+DerivedData/
+.swiftpm/
+generate_ios_commits.py
