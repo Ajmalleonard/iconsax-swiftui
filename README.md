@@ -1,6 +1,16 @@
 # IconsaxSwiftUI
 
-A production-ready SwiftUI package that wraps the [Iconsax](https://iconsax.io) icon library (~900 icons across 6 variants) as a first-class SwiftUI component.
+> **A huge, heartfelt thank you & shoutout to [Vusax](https://vusax.com) and the creators of the original [Iconsax](https://iconsax.io) library!** ❤️‍🔥
+> 
+> We love Iconsax so much that we built this native SwiftUI wrapper just for fun to empower iOS & Apple platform developers to use all 5,400+ icons effortlessly in their apps!
+> 
+> Check out the original creators & library:
+> - **Website:** [iconsax.io](https://iconsax.io)
+> - **Vusax:** [vusax.com](https://vusax.com)
+
+---
+
+A production-ready SwiftUI package that wraps the [Iconsax](https://iconsax.io) icon library (~900 icons across 6 variants, 5,400+ total assets) as a first-class SwiftUI component.
 
 Icons scale automatically with `.font()`, respond to `.foregroundColor()` and `.tint()`, and support both global and per-icon variant control — just like SF Symbols.
 
@@ -23,13 +33,13 @@ Icons scale automatically with `.font()`, respond to `.foregroundColor()` and `.
 Add the package in Xcode via **File → Add Package Dependencies**:
 
 ```
-https://github.com/your-org/Iconsax-swiftui
+https://github.com/Ajmalleonard/iconsax-swiftui
 ```
 
 Or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/your-org/Iconsax-swiftui", from: "1.0.0")
+.package(url: "https://github.com/Ajmalleonard/iconsax-swiftui", from: "1.0.0")
 ```
 
 Then add `IconsaxSwiftUI` to your target's dependencies.
@@ -92,14 +102,14 @@ HStack {
 
 ## Variants
 
-| Variant   | Rendering | Tintable | Description |
-|-----------|-----------|----------|-------------|
-| `.linear` | Template  | ✅        | Clean single-stroke outline |
-| `.bold`   | Template  | ✅        | Filled, thick strokes |
-| `.broken` | Template  | ✅        | Outline with a broken segment |
-| `.outline`| Template  | ✅        | Slightly thicker outline |
-| `.bulk`   | Original  | ❌        | Two-layer fill with opacity variation |
-| `.twotone`| Original  | ❌        | Two-tone stroke style |
+| Variant | Rendering | Tintable | Description |
+|---|---|---|---|
+| `.linear` | Template | ✅ | Clean single-stroke outline |
+| `.bold` | Template | ✅ | Filled, thick strokes |
+| `.broken` | Template | ✅ | Outline with a broken segment |
+| `.outline` | Template | ✅ | Slightly thicker outline |
+| `.bulk` | Original | ❌ | Two-layer fill with opacity variation |
+| `.twotone` | Original | ❌ | Two-tone stroke style |
 
 > **Note:** `.bulk` and `.twotone` render with their original SVG colors to preserve
 > the multi-layer visual effect. They don't respond to `.foregroundColor()`.
@@ -136,5 +146,5 @@ This reads from `assets/icons/<variant>/<name>.svg` and generates
 
 ## License
 
-Iconsax icons are licensed under [Iconsax's license](https://iconsax.io).
-The SwiftUI wrapper code in this package is MIT licensed.
+Iconsax icon design and art assets are owned by [Vusax](https://vusax.com) / [Iconsax](https://iconsax.io).
+The SwiftUI wrapper code and package architecture are released under the [MIT License](LICENSE).

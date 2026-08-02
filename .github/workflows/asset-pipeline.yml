@@ -1,0 +1,30 @@
+name: Asset Pipeline Integrity Check
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "scripts/**"
+      - "Sources/**"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "scripts/**"
+      - "Sources/**"
+
+jobs:
+  validate-pipeline:
+    name: Verify Asset Generation Script
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Test Asset Builder Syntax
+        run: python3 -m py_compile scripts/build_xcassets.py
