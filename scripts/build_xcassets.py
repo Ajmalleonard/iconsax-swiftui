@@ -62,7 +62,7 @@ def imageset_contents(svg_filename: str) -> dict:
         "properties": {
             # Tells Xcode to treat this as a vector and render at any scale
             "preserves-vector-representation": True,
-            "template-rendering-intent": "default"
+            "template-rendering-intent": "template"
         }
     }
 
