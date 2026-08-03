@@ -3,19 +3,15 @@ import SwiftUI
 extension IconVariant {
     /// Whether this variant should be rendered as a template image.
     ///
-    /// Template rendering allows the icon to be tinted by SwiftUI's
-    /// `.foregroundColor(_:)` / `.foregroundStyle(_:)` / `.tint(_:)` modifiers.
+    /// Mathematically, all Iconsax variants (including `.bulk` and `.twotone`) achieve
+    /// their two-layer appearance using vector path opacity (e.g. `opacity="0.4"`
+    /// on the accent path, `opacity="1.0"` on the primary path).
     ///
-    /// - `.bulk` and `.twotone` preserve their original SVG colors (multi-layer opacity
-    ///   and dual-stroke coloring), so they use `.original` rendering mode.
-    /// - All other variants (`.bold`, `.broken`, `.linear`, `.outline`) are single-color
-    ///   stroke/fill icons that look correct as template images.
-    var usesTemplateRendering: Bool {
-        switch self {
-        case .bulk, .twotone:
-            return false
-        case .bold, .broken, .linear, .outline:
-            return true
-        }
+    /// Template rendering in Apple's vector rendering engine preserves these path opacity
+    /// channels while applying `.foregroundColor()` / `.tint()`. This means bulk and twotone
+    /// icons render with **100% color tint** on the primary paths and a **matching 40% translucent tint**
+    /// on the accent paths — making all 6 variants 100% colorable in any custom color!
+    public var usesTemplateRendering: Bool {
+        return true
     }
 }

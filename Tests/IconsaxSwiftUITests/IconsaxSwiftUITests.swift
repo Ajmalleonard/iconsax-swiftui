@@ -20,22 +20,17 @@ final class IconsaxSwiftUITests: XCTestCase {
 
     // MARK: - Rendering Mode
 
-    func testBulkAndTwotoneUseOriginalRendering() {
-        XCTAssertFalse(IconVariant.bulk.usesTemplateRendering)
-        XCTAssertFalse(IconVariant.twotone.usesTemplateRendering)
-    }
-
-    func testOtherVariantsUseTemplateRendering() {
-        XCTAssertTrue(IconVariant.bold.usesTemplateRendering)
-        XCTAssertTrue(IconVariant.broken.usesTemplateRendering)
-        XCTAssertTrue(IconVariant.linear.usesTemplateRendering)
-        XCTAssertTrue(IconVariant.outline.usesTemplateRendering)
+    func testAllVariantsUseTemplateRendering() {
+        // Mathematically, bulk and twotone use path opacity (opacity="0.4")
+        // Template rendering preserves the alpha/opacity channel while applying .foregroundColor()
+        for variant in IconVariant.allCases {
+            XCTAssertTrue(variant.usesTemplateRendering, "\(variant) should use template rendering for full tintability")
+        }
     }
 
     // MARK: - Asset Naming Convention
 
     func testAssetNamingConvention() {
-        // Verifies the expected asset name format: "<iconname>_<variant>"
         let iconName = "home"
         let variant = IconVariant.linear
         let expected = "home_linear"

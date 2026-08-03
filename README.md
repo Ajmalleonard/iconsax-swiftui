@@ -11,6 +11,7 @@ Built for iOS and Apple platforms with native font scaling (`.font()`), environm
 ## Features
 
 - **900+ vector icons** in 6 styles: `linear`, `outline`, `bold`, `broken`, `bulk`, `twotone`
+- **100% Colorable & Tintable:** All 6 variants — including `.bulk` and `.twotone` — respond to `.foregroundColor()` and `.tint()` while preserving their mathematical two-tone path opacity contrast.
 - **Native Font Scaling:** Responds to `.font()` modifier — title, body, caption, or custom point sizes
 - **Environment Cascading:** Set `.iconVariant(_:)` on any parent view to style all descendant icons
 - **Local Overrides:** Override specific icons via `.variant(_:)`
@@ -44,14 +45,14 @@ import SwiftUI
 import IconsaxSwiftUI
 ```
 
-### Basic Example
+### Basic Example — Tintable in Any Color
 ```swift
 HStack {
     Iconsax("home")
     Text("Dashboard")
 }
 .font(.title)
-.foregroundColor(.blue)
+.foregroundColor(.blue) // Tints all variants — solid, bulk & twotone — in blue!
 ```
 
 ### Global Variant
@@ -65,9 +66,12 @@ ContentView()
 HStack(spacing: 20) {
     Iconsax("search-normal")            // Uses global variant
     Iconsax("setting")
-        .variant(.bulk)                 // Overrides to .bulk
+        .variant(.bulk)                 // Overrides to .bulk (tinted in active foreground color)
+    Iconsax("heart")
+        .variant(.twotone)              // Overrides to .twotone (tinted in active foreground color)
 }
 .iconVariant(.linear)
+.foregroundColor(.indigo)
 ```
 
 ### Explicit Sizing
@@ -85,8 +89,8 @@ Iconsax("home", size: 40)
 | `.bold` | Template | Yes | Solid filled stroke |
 | `.broken` | Template | Yes | Outline with broken accent segment |
 | `.outline` | Template | Yes | Thicker stroke outline |
-| `.bulk` | Original | No | Two-layer fill with opacity variation |
-| `.twotone` | Original | No | Dual-stroke color design |
+| `.bulk` | Template | Yes | Solid fill + 40% opacity accent tint |
+| `.twotone` | Template | Yes | Outline stroke + 40% opacity accent tint |
 
 ---
 
